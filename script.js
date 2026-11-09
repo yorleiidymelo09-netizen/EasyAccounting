@@ -360,3 +360,71 @@ function mostrarFacturasGuardadas() {
 }
 
 mostrarFacturasGuardadas();
+
+// Registro de usuarios
+const formRegistro = document.getElementById("form-registro");
+
+if (formRegistro) {
+    formRegistro.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+
+        const usuario = document.getElementById("correo-registro").value;
+        const contrasena = document.getElementById("clave-registro").value;
+        const confirmar = document.getElementById("confirmar-clave").value;
+
+        if (contrasena !== confirmar) {
+            alert("Las contraseñas no coinciden.");
+            return;
+        }
+
+        try {
+            const respuesta = await fetch("http://localhost:3000/registro", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ usuario, contrasena })
+            });
+
+            if (respuesta.status === 201) {
+                alert("Cuenta registrada correctamente");
+                window.location.href = "index.html";
+            } else {
+                alert("No se pudo registrar la cuenta.");
+            }
+        } catch (error) {
+            alert("No se pudo conectar con el servidor.");
+        }
+    });
+}
+
+// Inicio de sesión
+const formLogin = document.getElementById("form-login");
+
+if (formLogin) {
+    formLogin.addEventListener("submit", async function (evento) {
+        evento.preventDefault();
+
+        const usuario = document.getElementById("correo").value;
+        const contrasena = document.getElementById("contrasena").value;
+
+        try {
+            const respuesta = await fetch("http://localhost:3000/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ usuario, contrasena })
+            });
+
+            if (respuesta.ok) {
+                sessionStorage.setItem("sesionEasyAccounting", "activa");
+                window.location.href = "dashboard.html";
+            } else {
+                alert("Correo o contraseña incorrectos.");
+            }
+        } catch (error) {
+            alert("No se pudo conectar con el servidor.");
+        }
+    });
+}
