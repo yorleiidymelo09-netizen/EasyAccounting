@@ -120,7 +120,7 @@
 
                     <div>
                         <span>Facturas pagadas</span>
-                        <h2>38</h2>
+                        <h2 id="facturas-pagadas">38</h2>
                         <small>Total del mes</small>
                     </div>
                 </article>
@@ -130,7 +130,7 @@
 
                     <div>
                         <span>Facturas pendientes</span>
-                        <h2>12</h2>
+                       <h2 id="facturas-pendientes">12</h2>
                         <small>Por cobrar</small>
                     </div>
                 </article>
@@ -140,7 +140,7 @@
 
                     <div>
                         <span>Facturas vencidas</span>
-                        <h2>4</h2>
+                        <h2 id="facturas-vencidas">4</h2>
                         <small>Requieren seguimiento</small>
                     </div>
                 </article>
@@ -266,7 +266,32 @@
         </main>
 
     </div>
+<script>
+function actualizarContadoresFacturas() {
+    const filas = document.querySelectorAll("#tablaFacturas tr");
 
+    let pagadas = 0;
+    let pendientes = 0;
+    let vencidas = 0;
+
+    filas.forEach(function(fila) {
+        const estado = fila.querySelector(".estado-factura");
+        if (!estado) return;
+
+        const texto = estado.textContent.trim().toLowerCase();
+
+        if (texto === "pagada") pagadas++;
+        if (texto === "pendiente") pendientes++;
+        if (texto === "vencida") vencidas++;
+    });
+
+    document.getElementById("facturas-pagadas").textContent = pagadas;
+    document.getElementById("facturas-pendientes").textContent = pendientes;
+    document.getElementById("facturas-vencidas").textContent = vencidas;
+}
+
+actualizarContadoresFacturas();
+</script>
 <script src="script.js"></script>
 
 </body>
