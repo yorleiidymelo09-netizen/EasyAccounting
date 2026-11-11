@@ -92,6 +92,7 @@ localStorage.setItem(
 );
 
 alert("Movimiento guardado correctamente.");
+mostrarMovimientos();
 
 formMovimiento.reset();
 mostrarMovimientos();
@@ -234,7 +235,7 @@ const celdaEstado = document.createElement("td");
 celdaEstado.textContent = estadoFactura;
 nuevaFila.appendChild(celdaEstado);
 const celdaAcciones = document.createElement("td");
-celdaAcciones.textContent = "Registrada";
+celdaAcciones.innerHTML = '<button class="boton-accion editar">Ver</button>';
 nuevaFila.appendChild(celdaAcciones);
 tablaFacturas.appendChild(nuevaFila);
 const factura = {
@@ -255,16 +256,19 @@ localStorage.setItem("facturasEasyAccounting", JSON.stringify(facturasGuardadas)
 }
 
 // Ver detalle de factura
-const botonesVerFactura = document.querySelectorAll(".boton-accion.editar");
+const tablaVerFacturas = document.getElementById("tablaFacturas");
 
-botonesVerFactura.forEach(function (boton) {
-    boton.addEventListener("click", function () {
+if (tablaVerFacturas) {
+    tablaVerFacturas.addEventListener("click", function (evento) {
+        const boton = evento.target.closest(".boton-accion.editar");
+        if (!boton) return;
+
         const fila = boton.closest("tr");
         const numeroFactura = fila.querySelector("td").innerText;
 
         alert("Mostrando detalles de la factura " + numeroFactura);
     });
-});
+}
 
 // Filtrar facturas por estado
 const filtroFacturas = document.getElementById("filtroFacturas");
@@ -294,6 +298,14 @@ if (filtroFacturas) {
 }
 
 function mostrarMovimientos() {
+const mesResumen = document.getElementById("mes-resumen");
+
+if (mesResumen) {
+    mesResumen.textContent = new Date().toLocaleDateString("es-CO", {
+        month: "long",
+        year: "numeric"
+    });
+}
     const tabla = document.getElementById("tablaMovimientos");
 
     if (!tabla) return;
@@ -304,8 +316,24 @@ function mostrarMovimientos() {
 
     tabla.innerHTML = "";
 
+let totalIngresos = 0;
+let totalGastos = 0;
+const hoy = new Date();
+const mesActual = hoy.getMonth();
+const anioActual = hoy.getFullYear();
     movimientos.forEach(function (movimiento) {
-        const fila = document.createElement("tr");
+const fechaMovimiento = new Date(movimiento.fecha + "T12:00:00");
+
+if (
+    fechaMovimiento.getMonth() === mesActual &&
+    fechaMovimiento.getFullYear() === anioActual
+) {
+    if (movimiento.tipo.toLowerCase() === "ingreso") {
+        totalIngresos += Number(movimiento.valor);
+    } else if (movimiento.tipo.toLowerCase() === "gasto") {
+        totalGastos += Number(movimiento.valor);
+    }
+}        const fila = document.createElement("tr");
 
         const datos = [
             movimiento.fecha,
@@ -325,6 +353,17 @@ function mostrarMovimientos() {
         tabla.appendChild(fila);
 
     });
+
+const balance = totalIngresos - totalGastos;
+
+document.getElementById("total-ingresos").textContent =
+    "$" + totalIngresos.toLocaleString("es-CO");
+
+document.getElementById("total-gastos").textContent =
+    "$" + totalGastos.toLocaleString("es-CO");
+
+document.getElementById("balance-disponible").textContent =
+    "$" + balance.toLocaleString("es-CO");
 }
 
 mostrarMovimientos();
@@ -346,14 +385,24 @@ function mostrarFacturasGuardadas() {
             factura.vencimiento,
             "$" + Number(factura.valor).toLocaleString("es-CO"),
             factura.estado,
-            "Registrada"
+            '<button class="boton-accion editar">Ver</button>'
         ];
 
-        datos.forEach(function (dato) {
-            const celda = document.createElement("td");
-            celda.textContent = dato;
-            fila.appendChild(celda);
-        });
+datos.forEach(function (dato, indice) {
+    const celda = document.createElement("td");
+
+    if (indice === 5) {
+        const estado = String(dato).trim().toLowerCase();
+
+        celda.innerHTML = `<span class="estado-factura ${estado}">${dato}</span>`;
+   } else if (indice === 6) {
+    celda.innerHTML = dato;
+} else {
+    celda.textContent = dato;
+}
+
+    fila.appendChild(celda);
+});
 
         tabla.appendChild(fila);
     });
@@ -425,6 +474,30 @@ if (formLogin) {
             }
         } catch (error) {
             alert("No se pudo conectar con el servidor.");
+        }
+    });
+}
+
+// Buscador del historial de movimientos
+const buscarMovimiento = document.getElementById("buscarMovimiento");
+
+if (buscarMovimiento) {
+    buscarMovimiento.addEventListener("input", function () {
+        const texto = this.value.toLowerCase().trim();
+        const filas = document.querySelectorAll("#tablaMovimientos tr");
+        let encontrados = 0;
+
+        filas.forEach(function (fila) {
+            const coincide = fila.textContent.toLowerCase().includes(texto);
+            fila.style.display = coincide ? "" : "none";
+
+            if (coincide) encontrados++;
+        });
+
+        const mensaje = document.getElementById("sinResultados");
+
+        if (mensaje) {
+            mensaje.style.display = encontrados === 0 ? "block" : "none";
         }
     });
 }

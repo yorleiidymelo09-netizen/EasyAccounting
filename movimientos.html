@@ -86,7 +86,7 @@
                         </div>
                     </div>
 
-                    <form>
+                    <form id="formMovimiento">
 
                         <div class="campo-formulario">
                             <label for="tipo">Tipo de movimiento</label>
@@ -168,23 +168,23 @@
                     <div class="panel-header">
                         <div>
                             <h2>Resumen del mes</h2>
-                            <span>Julio de 2026</span>
+                            <span id="mes-resumen">Julio de 2026</span>
                         </div>
                     </div>
 
                     <div class="resumen-financiero ingreso-resumen">
                         <span>Total de ingresos</span>
-                        <strong>$18.500.000</strong>
+                        <strong id="total-ingresos">$18.500.000</strong>
                     </div>
 
                     <div class="resumen-financiero gasto-resumen">
                         <span>Total de gastos</span>
-                        <strong>$12.800.000</strong>
+                        <strong id="total-gastos">$12.800.000</strong>	
                     </div>
 
                     <div class="resumen-financiero balance-resumen">
                         <span>Balance disponible</span>
-                        <strong>$5.700.000</strong>
+                        <strong id="balance-disponible">$5.700.000</strong>
                     </div>
 
                     <div class="informacion-adicional">
@@ -209,6 +209,7 @@
                     </div>
 
                     <input
+                       id="buscarMovimiento"
                         class="buscador-tabla"
                         type="search"
                         placeholder="Buscar movimiento"
@@ -230,7 +231,7 @@
                             </tr>
                         </thead>
 
-                        <tbody>
+                        <tbody id="tablaMovimientos">
 
                             <tr>
                                 <td>10/07/2026</td>
@@ -262,7 +263,9 @@
                         </tbody>
 
                     </table>
-
+ <p id="sinResultados" style="display: none; text-align: center; padding: 15px;">
+    No se encontraron movimientos.
+</p>
                 </div>
 
             </section>
