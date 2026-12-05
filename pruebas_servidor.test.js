@@ -1,16 +1,27 @@
-
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
+const { randomUUID } = require("node:crypto");
 
 let servidor;
+
+const correoPrueba = `prueba_${randomUUID()}@example.com`;
+const correoInexistente = `inexistente_${randomUUID()}@example.com`;
+const nombrePrueba = "Usuario Prueba SENA";
+const clavePrueba = "Clave123";
 
 test.before(async () => {
     servidor = spawn(process.execPath, ["server.js"]);
 
     await new Promise((resolve, reject) => {
-        servidor.stdout.once("data", resolve);
+        servidor.stdout.on("data", (datos) => {
+            if (datos.toString().includes("Servidor iniciado")) {
+                resolve();
+            }
+        });
+
         servidor.once("error", reject);
+
         servidor.once("exit", () =>
             reject(new Error("El servidor se cerró"))
         );
@@ -38,56 +49,66 @@ async function enviar(ruta, datos) {
 
 test("Registro correcto de usuario", async () => {
     const estado = await enviar("/registro", {
-        usuario: "prueba_sena",
-        contrasena: "Clave123"
+        nombre: nombrePrueba,
+        usuario: correoPrueba,
+        contrasena: clavePrueba
     });
+
     assert.equal(estado, 201);
 });
 
 test("Usuario duplicado", async () => {
     const estado = await enviar("/registro", {
-        usuario: "prueba_sena",
-        contrasena: "Clave123"
+        nombre: nombrePrueba,
+        usuario: correoPrueba,
+        contrasena: clavePrueba
     });
+
     assert.equal(estado, 409);
 });
 
 test("Registro con campos vacíos", async () => {
     const estado = await enviar("/registro", {
+        nombre: "",
         usuario: "",
         contrasena: ""
     });
+
     assert.equal(estado, 400);
 });
 
 test("Inicio de sesión correcto", async () => {
     const estado = await enviar("/login", {
-        usuario: "prueba_sena",
-        contrasena: "Clave123"
+        usuario: correoPrueba,
+        contrasena: clavePrueba
     });
+
     assert.equal(estado, 200);
 });
 
 test("Contraseña incorrecta", async () => {
     const estado = await enviar("/login", {
-        usuario: "prueba_sena",
+        usuario: correoPrueba,
         contrasena: "Incorrecta"
     });
+
     assert.equal(estado, 401);
 });
 
 test("Usuario inexistente", async () => {
     const estado = await enviar("/login", {
-        usuario: "no_existe",
-        contrasena: "Clave123"
+        usuario: correoInexistente,
+        contrasena: clavePrueba
     });
+
     assert.equal(estado, 401);
 });
 
 test("Ruta inexistente", async () => {
     const estado = await enviar("/otra-ruta", {
-        usuario: "prueba_sena",
-        contrasena: "Clave123"
+        usuario: correoPrueba,
+        contrasena: clavePrueba
     });
+
     assert.equal(estado, 404);
 });

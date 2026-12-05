@@ -2,11 +2,11 @@
 <html lang="es">
 
 <head>
-<script>
-    if (sessionStorage.getItem("sesionEasyAccounting") !== "activa") {
-        window.location.replace("index.html");
-    }
-</script>
+    <script>
+        if (sessionStorage.getItem("sesionEasyAccounting") !== "activa") {
+            window.location.replace("index.html");
+        }
+    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -27,11 +27,11 @@
             </div>
 
             <div class="usuario">
-                <div class="avatar">JD</div>
+                <div class="avatar" id="avatarUsuario">--</div>
 
                 <div>
-                    <strong>Juan Díaz</strong>
-                    <span>Administrador</span>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">---</span>
                 </div>
             </div>
 
@@ -72,7 +72,7 @@
                     Configuración
                 </a>
 
-                <a href="index.html">
+              <a href="index.html" onclick="sessionStorage.removeItem('sesionEasyAccounting'); sessionStorage.removeItem('usuarioEasyAccounting');">
                     <span>↪</span>
                     Cerrar sesión
                 </a>
@@ -88,30 +88,22 @@
             <header class="topbar">
 
                 <div class="topbar-busqueda">
-                    <input
-                        type="search"
-                        placeholder="Buscar en EasyAccounting"
-                        aria-label="Buscar en EasyAccounting"
-                    >
+                    <input type="search" placeholder="Buscar en EasyAccounting" aria-label="Buscar en EasyAccounting">
                 </div>
 
                 <div class="topbar-acciones">
 
-                    <button
-                        class="notificacion"
-                        type="button"
-                        aria-label="Notificaciones"
-                    >
+                    <button class="notificacion" type="button" aria-label="Notificaciones">
                         🔔
                         <span>3</span>
                     </button>
 
                     <div class="perfil-usuario">
-                        <div class="perfil-avatar">JD</div>
+                        <div class="perfil-avatar" id="avatarSuperior">--</div>
 
                         <div>
-                            <strong>Juan Díaz</strong>
-                            <small>Administrador</small>
+                            <strong id="nombreSuperior">Usuario</strong>
+                            <small id="rolSuperior">---</small>
                         </div>
                     </div>
 
@@ -126,8 +118,8 @@
                     <h1>Dashboard financiero</h1>
 
                     <p>
-                        Bienvenido, Juan Díaz. Consulta el estado general
-                        de EasyAccounting.
+                        Bienvenido, <span id="nombreBienvenida">Usuario</span>.
+                        Consulta el estado general de EasyAccounting.
                     </p>
                 </div>
 
@@ -212,29 +204,29 @@
 
                 <article class="panel">
 
- <div class="acciones-grid">
+                    <div class="acciones-grid">
 
-    <a href="movimientos.html" class="accion-card">
-        <strong>Registrar ingreso</strong>
-        <span>Agregar una entrada de dinero</span>
-    </a>
+                        <a href="movimientos.html" class="accion-card">
+                            <strong>Registrar ingreso</strong>
+                            <span>Agregar una entrada de dinero</span>
+                        </a>
 
-    <a href="movimientos.html" class="accion-card">
-        <strong>Registrar gasto</strong>
-        <span>Agregar una salida de dinero</span>
-    </a>
+                        <a href="movimientos.html" class="accion-card">
+                            <strong>Registrar gasto</strong>
+                            <span>Agregar una salida de dinero</span>
+                        </a>
 
-    <a href="facturas.html" class="accion-card">
-        <strong>Nueva factura</strong>
-        <span>Crear una factura para un cliente</span>
-    </a>
+                        <a href="facturas.html" class="accion-card">
+                            <strong>Nueva factura</strong>
+                            <span>Crear una factura para un cliente</span>
+                        </a>
 
-    <a href="clientes.html" class="accion-card">
-        <strong>Nuevo cliente</strong>
-        <span>Registrar información comercial</span>
-    </a>
+                        <a href="clientes.html" class="accion-card">
+                            <strong>Nuevo cliente</strong>
+                            <span>Registrar información comercial</span>
+                        </a>
 
-</div>
+                    </div>
 
                 </article>
 
@@ -402,7 +394,7 @@
 
                     tooltip: {
                         callbacks: {
-                            label: function(context) {
+                            label: function (context) {
                                 return context.dataset.label + ": $" +
                                     context.parsed.y.toLocaleString("es-CO");
                             }
@@ -421,7 +413,7 @@
                         beginAtZero: true,
 
                         ticks: {
-                            callback: function(valor) {
+                            callback: function (valor) {
                                 return "$" + (valor / 1000000) + " M";
                             }
                         }
@@ -431,7 +423,7 @@
         });
     </script>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 

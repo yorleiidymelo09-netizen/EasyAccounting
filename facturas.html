@@ -2,6 +2,11 @@
 <html lang="es">
 
 <head>
+    <script>
+    if (sessionStorage.getItem("sesionEasyAccounting") !== "activa") {
+        window.location.replace("index.html");
+    }
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -21,11 +26,11 @@
             </div>
 
             <div class="usuario">
-                <div class="avatar">JD</div>
+                <div class="avatar" id="avatarUsuario">--</div>
 
                 <div>
-                    <strong>Juan Díaz</strong>
-                    <span>Administrador</span>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">---</span>
                 </div>
             </div>
 
@@ -56,7 +61,7 @@
                     Facturación
                 </a>
 
-                <a href="index.html">
+                <a href="index.html" onclick="sessionStorage.removeItem('sesionEasyAccounting'); sessionStorage.removeItem('usuarioEasyAccounting');">
                     <span>↪</span>
                     Cerrar sesión
                 </a>
@@ -70,11 +75,7 @@
             <header class="topbar">
 
                 <div class="topbar-busqueda">
-                    <input
-                        type="search"
-                        placeholder="Buscar factura"
-                        aria-label="Buscar factura"
-                    >
+                    <input type="search" placeholder="Buscar factura" aria-label="Buscar factura">
                 </div>
 
                 <div class="topbar-acciones">
@@ -85,11 +86,11 @@
                     </button>
 
                     <div class="perfil-usuario">
-                        <div class="perfil-avatar">JD</div>
+                        <div class="perfil-avatar" id="avatarSuperior">--</div>
 
                         <div>
-                            <strong>Juan Díaz</strong>
-                            <small>Administrador</small>
+                            <strong id="nombreSuperior">Usuario</strong>
+                            <small id="rolSuperior">---</small>
                         </div>
                     </div>
 
@@ -130,7 +131,7 @@
 
                     <div>
                         <span>Facturas pendientes</span>
-                       <h2 id="facturas-pendientes">12</h2>
+                        <h2 id="facturas-pendientes">12</h2>
                         <small>Por cobrar</small>
                     </div>
                 </article>
@@ -266,33 +267,33 @@
         </main>
 
     </div>
-<script>
-function actualizarContadoresFacturas() {
-    const filas = document.querySelectorAll("#tablaFacturas tr");
+    <script>
+        function actualizarContadoresFacturas() {
+            const filas = document.querySelectorAll("#tablaFacturas tr");
 
-    let pagadas = 0;
-    let pendientes = 0;
-    let vencidas = 0;
+            let pagadas = 0;
+            let pendientes = 0;
+            let vencidas = 0;
 
-    filas.forEach(function(fila) {
-        const estado = fila.querySelector(".estado-factura");
-        if (!estado) return;
+            filas.forEach(function (fila) {
+                const estado = fila.querySelector(".estado-factura");
+                if (!estado) return;
 
-        const texto = estado.textContent.trim().toLowerCase();
+                const texto = estado.textContent.trim().toLowerCase();
 
-        if (texto === "pagada") pagadas++;
-        if (texto === "pendiente") pendientes++;
-        if (texto === "vencida") vencidas++;
-    });
+                if (texto === "pagada") pagadas++;
+                if (texto === "pendiente") pendientes++;
+                if (texto === "vencida") vencidas++;
+            });
 
-    document.getElementById("facturas-pagadas").textContent = pagadas;
-    document.getElementById("facturas-pendientes").textContent = pendientes;
-    document.getElementById("facturas-vencidas").textContent = vencidas;
-}
+            document.getElementById("facturas-pagadas").textContent = pagadas;
+            document.getElementById("facturas-pendientes").textContent = pendientes;
+            document.getElementById("facturas-vencidas").textContent = vencidas;
+        }
 
-actualizarContadoresFacturas();
-</script>
-<script src="script.js"></script>
+        actualizarContadoresFacturas();
+    </script>
+    <script src="script.js"></script>
 
 </body>
 

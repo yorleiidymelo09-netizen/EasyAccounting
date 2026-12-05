@@ -2,6 +2,11 @@
 <html lang="es">
 
 <head>
+    <script>
+    if (sessionStorage.getItem("sesionEasyAccounting") !== "activa") {
+        window.location.replace("index.html");
+    }
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -21,11 +26,11 @@
             </div>
 
             <div class="usuario">
-                <div class="avatar">JD</div>
+                <div class="avatar" id="avatarUsuario">--</div>
 
                 <div>
-                    <strong>Juan Díaz</strong>
-                    <span>Administrador</span>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">---</span>
                 </div>
             </div>
 
@@ -61,7 +66,7 @@
                     Facturación
                 </a>
 
-                <a href="index.html">
+               <a href="index.html" onclick="sessionStorage.removeItem('sesionEasyAccounting'); sessionStorage.removeItem('usuarioEasyAccounting');">
                     <span>↪</span>
                     Cerrar sesión
                 </a>
@@ -75,12 +80,8 @@
             <header class="topbar">
 
                 <div class="topbar-busqueda">
-                    <input
-                         class="buscador-tabla"
-                        type="search"
-                        placeholder="Buscar cliente"
-                        aria-label="Buscar cliente"
-                    >
+                    <input class="buscador-tabla" type="search" placeholder="Buscar cliente"
+                        aria-label="Buscar cliente">
                 </div>
 
                 <div class="topbar-acciones">
@@ -91,11 +92,11 @@
                     </button>
 
                     <div class="perfil-usuario">
-                        <div class="perfil-avatar">JD</div>
+                        <div class="perfil-avatar" id="avatarSuperior">--</div>
 
                         <div>
-                            <strong>Juan Díaz</strong>
-                            <small>Administrador</small>
+                            <strong id="nombreSuperior">Usuario</strong>
+                            <small id="rolSuperior">---</small>
                         </div>
                     </div>
 
@@ -192,7 +193,7 @@
                             </tr>
                         </thead>
 
-                       <tbody id="lista-clientes">
+                        <tbody id="lista-clientes">
 
                             <tr>
                                 <td>
@@ -325,204 +326,204 @@
         </main>
 
     </div>
-<script>
-document.getElementById("nuevo-cliente").addEventListener("click", function(evento) {
-    evento.preventDefault();
-   const nombre = prompt("Escribe el nombre del nuevo cliente:");
-const documento = prompt("Documento o NIT:");
-const correo = prompt("Correo electrónico:");
-const telefono = prompt("Teléfono:");
-const ciudad = prompt("Ciudad:");
-const estado = "Activo";
+    <script>
+        document.getElementById("nuevo-cliente").addEventListener("click", function (evento) {
+            evento.preventDefault();
+            const nombre = prompt("Escribe el nombre del nuevo cliente:");
+            const documento = prompt("Documento o NIT:");
+            const correo = prompt("Correo electrónico:");
+            const telefono = prompt("Teléfono:");
+            const ciudad = prompt("Ciudad:");
+            const estado = "Activo";
 
-if (nombre && nombre.trim()) {
-    const fila = document.createElement("tr");
+            if (nombre && nombre.trim()) {
+                const fila = document.createElement("tr");
 
-    const celda = document.createElement("td");
-    const iniciales = nombre.trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map(palabra => palabra.charAt(0).toUpperCase())
-    .join("");
+                const celda = document.createElement("td");
+                const iniciales = nombre.trim()
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map(palabra => palabra.charAt(0).toUpperCase())
+                    .join("");
 
-celda.innerHTML = `
+                celda.innerHTML = `
     <div class="usuario-tabla">
     <div class="mini-avatar">${iniciales}</div>
     <strong>${nombre.trim()}</strong>
 </div>
 `;
 
-    fila.appendChild(celda);
+                fila.appendChild(celda);
 
-const datos = [documento, correo, telefono, ciudad, estado];
-datos.forEach(function(dato, indice) {
-    const otraCelda = document.createElement("td");
+                const datos = [documento, correo, telefono, ciudad, estado];
+                datos.forEach(function (dato, indice) {
+                    const otraCelda = document.createElement("td");
 
-    if (indice === 4) {
-        otraCelda.innerHTML = '<span class="estado-cliente cliente-activo">Activo</span>';
-    } else {
-        otraCelda.textContent = dato;
-    }
+                    if (indice === 4) {
+                        otraCelda.innerHTML = '<span class="estado-cliente cliente-activo">Activo</span>';
+                    } else {
+                        otraCelda.textContent = dato;
+                    }
 
-    fila.appendChild(otraCelda);
-});
+                    fila.appendChild(otraCelda);
+                });
 
-const acciones = document.createElement("td");
+                const acciones = document.createElement("td");
 
-acciones.innerHTML = `
+                acciones.innerHTML = `
     <button class="boton-accion editar">Ver</button>
     <button class="boton-accion desactivar">Desactivar</button>
 `;
 
-fila.appendChild(acciones);
+                fila.appendChild(acciones);
 
-    document.getElementById("lista-clientes").appendChild(fila);
-localStorage.setItem("clientesEasyAccounting", document.getElementById("lista-clientes").innerHTML);
+                document.getElementById("lista-clientes").appendChild(fila);
+                localStorage.setItem("clientesEasyAccounting", document.getElementById("lista-clientes").innerHTML);
 
-actualizarContadores();
-}
-});
-</script>
+                actualizarContadores();
+            }
+        });
+    </script>
 
-<script>
-const clientesGuardados = localStorage.getItem("clientesEasyAccounting");
+    <script>
+        const clientesGuardados = localStorage.getItem("clientesEasyAccounting");
 
-if (clientesGuardados) {
-    document.getElementById("lista-clientes").innerHTML = clientesGuardados;
-const filas = document.querySelectorAll("#lista-clientes tr");
+        if (clientesGuardados) {
+            document.getElementById("lista-clientes").innerHTML = clientesGuardados;
+            const filas = document.querySelectorAll("#lista-clientes tr");
 
-filas.forEach(function(fila) {
-    const celdas = fila.querySelectorAll("td");
-if (celdas.length > 0) {
-    const celda = celdas[0];
-    const nombre = celda.querySelector("strong")?.textContent.trim()
-    || celda.textContent.trim();
+            filas.forEach(function (fila) {
+                const celdas = fila.querySelectorAll("td");
+                if (celdas.length > 0) {
+                    const celda = celdas[0];
+                    const nombre = celda.querySelector("strong")?.textContent.trim()
+                        || celda.textContent.trim();
 
-const nombreLimpio = nombre.replace(/^(CS|DL|SN|IA)\s+(?=\S)/, "");
+                    const nombreLimpio = nombre.replace(/^(CS|DL|SN|IA)\s+(?=\S)/, "");
 
-    const iniciales = nombreLimpio.split(/\s+/)
-        .slice(0, 2)
-        .map(palabra => palabra.charAt(0).toUpperCase())
-        .join("");
+                    const iniciales = nombreLimpio.split(/\s+/)
+                        .slice(0, 2)
+                        .map(palabra => palabra.charAt(0).toUpperCase())
+                        .join("");
 
-    celda.innerHTML = `
+                    celda.innerHTML = `
         <div class="usuario-tabla">
             <div class="mini-avatar">${iniciales}</div>
             <strong>${nombreLimpio}</strong>
         </div>
     `;
-}
-    if (celdas.length > 7) {
-        for (let i = celdas.length - 2; i >= 6; i--) {
-            celdas[i].remove();
+                }
+                if (celdas.length > 7) {
+                    for (let i = celdas.length - 2; i >= 6; i--) {
+                        celdas[i].remove();
+                    }
+                }
+            });
+            localStorage.setItem("clientesEasyAccounting", document.getElementById("lista-clientes").innerHTML);
         }
-    }
-});
-localStorage.setItem("clientesEasyAccounting", document.getElementById("lista-clientes").innerHTML);
-}
-</script>
-<script>
-document.getElementById("lista-clientes").addEventListener("click", function(evento) {
-    const boton = evento.target.closest("button");
-    if (!boton) return;
+    </script>
+    <script>
+        document.getElementById("lista-clientes").addEventListener("click", function (evento) {
+            const boton = evento.target.closest("button");
+            if (!boton) return;
 
-    const fila = boton.closest("tr");
-    const estado = fila.querySelector(".estado-cliente");
-    if (!estado) return;
+            const fila = boton.closest("tr");
+            const estado = fila.querySelector(".estado-cliente");
+            if (!estado) return;
 
-    if (boton.classList.contains("desactivar")) {
-        estado.textContent = "Inactivo";
-        estado.classList.remove("cliente-activo");
-        estado.classList.add("cliente-inactivo");
+            if (boton.classList.contains("desactivar")) {
+                estado.textContent = "Inactivo";
+                estado.classList.remove("cliente-activo");
+                estado.classList.add("cliente-inactivo");
 
-        boton.textContent = "Activar";
-        boton.classList.remove("desactivar");
-        boton.classList.add("activar");
+                boton.textContent = "Activar";
+                boton.classList.remove("desactivar");
+                boton.classList.add("activar");
 
-    } else if (boton.classList.contains("activar")) {
-        estado.textContent = "Activo";
-        estado.classList.remove("cliente-inactivo");
-        estado.classList.add("cliente-activo");
+            } else if (boton.classList.contains("activar")) {
+                estado.textContent = "Activo";
+                estado.classList.remove("cliente-inactivo");
+                estado.classList.add("cliente-activo");
 
-        boton.textContent = "Desactivar";
-        boton.classList.remove("activar");
-        boton.classList.add("desactivar");
-    }
+                boton.textContent = "Desactivar";
+                boton.classList.remove("activar");
+                boton.classList.add("desactivar");
+            }
 
-    localStorage.setItem(
-        "clientesEasyAccounting",
-        document.getElementById("lista-clientes").innerHTML
-    );
-actualizarContadores();
-});
+            localStorage.setItem(
+                "clientesEasyAccounting",
+                document.getElementById("lista-clientes").innerHTML
+            );
+            actualizarContadores();
+        });
 
-</script>
-<script>
-document.getElementById("lista-clientes").addEventListener("click", function(evento) {
-    const boton = evento.target.closest(".editar");
-    if (!boton) return;
+    </script>
+    <script>
+        document.getElementById("lista-clientes").addEventListener("click", function (evento) {
+            const boton = evento.target.closest(".editar");
+            if (!boton) return;
 
-    const fila = boton.closest("tr");
-    const datos = fila.querySelectorAll("td");
+            const fila = boton.closest("tr");
+            const datos = fila.querySelectorAll("td");
 
-    alert(
-        "Cliente: " + datos[0].innerText +
-        "\nDocumento/NIT: " + datos[1].innerText +
-        "\nCorreo: " + datos[2].innerText +
-        "\nTeléfono: " + datos[3].innerText +
-        "\nCiudad: " + datos[4].innerText +
-        "\nEstado: " + datos[5].innerText
-    );
-});
-</script>
-<script>
-document.getElementById("filtro-clientes").addEventListener("change", function() {
-    const seleccion = this.value.toLowerCase();
-    const filas = document.querySelectorAll("#lista-clientes tr");
+            alert(
+                "Cliente: " + datos[0].innerText +
+                "\nDocumento/NIT: " + datos[1].innerText +
+                "\nCorreo: " + datos[2].innerText +
+                "\nTeléfono: " + datos[3].innerText +
+                "\nCiudad: " + datos[4].innerText +
+                "\nEstado: " + datos[5].innerText
+            );
+        });
+    </script>
+    <script>
+        document.getElementById("filtro-clientes").addEventListener("change", function () {
+            const seleccion = this.value.toLowerCase();
+            const filas = document.querySelectorAll("#lista-clientes tr");
 
-    filas.forEach(function(fila) {
-        const estado = fila.querySelector(".estado-cliente");
+            filas.forEach(function (fila) {
+                const estado = fila.querySelector(".estado-cliente");
 
-        if (seleccion === "todos los estados") {
-            fila.style.display = "";
-        } else if (estado) {
-            const estadoActual = estado.textContent.trim().toLowerCase();
-            fila.style.display =
-                (seleccion === "activos" && estadoActual === "activo") ||
-                (seleccion === "inactivos" && estadoActual === "inactivo")
-                ? "" : "none";
-        } else {
-            fila.style.display = "none";
+                if (seleccion === "todos los estados") {
+                    fila.style.display = "";
+                } else if (estado) {
+                    const estadoActual = estado.textContent.trim().toLowerCase();
+                    fila.style.display =
+                        (seleccion === "activos" && estadoActual === "activo") ||
+                            (seleccion === "inactivos" && estadoActual === "inactivo")
+                            ? "" : "none";
+                } else {
+                    fila.style.display = "none";
+                }
+            });
+        });
+    </script>
+    <script src="script.js"></script>
+    <script>
+        function actualizarContadores() {
+            const filas = document.querySelectorAll("#lista-clientes tr");
+
+            let activos = 0;
+            let inactivos = 0;
+
+            filas.forEach(function (fila) {
+                const estado = fila.querySelector(".estado-cliente");
+
+                if (estado) {
+                    const texto = estado.textContent.trim().toLowerCase();
+
+                    if (texto === "activo") activos++;
+                    if (texto === "inactivo") inactivos++;
+                }
+            });
+
+            document.getElementById("total-clientes").textContent = filas.length;
+            document.getElementById("clientes-activos").textContent = activos;
+            document.getElementById("clientes-inactivos").textContent = inactivos;
         }
-    });
-});
-</script>
-<script src="script.js"></script>
-<script>
-function actualizarContadores() {
-    const filas = document.querySelectorAll("#lista-clientes tr");
 
-    let activos = 0;
-    let inactivos = 0;
-
-    filas.forEach(function(fila) {
-        const estado = fila.querySelector(".estado-cliente");
-
-        if (estado) {
-            const texto = estado.textContent.trim().toLowerCase();
-
-            if (texto === "activo") activos++;
-            if (texto === "inactivo") inactivos++;
-        }
-    });
-
-    document.getElementById("total-clientes").textContent = filas.length;
-    document.getElementById("clientes-activos").textContent = activos;
-    document.getElementById("clientes-inactivos").textContent = inactivos;
-}
-
-actualizarContadores();
-</script>
+        actualizarContadores();
+    </script>
 </body>
 
 </html>

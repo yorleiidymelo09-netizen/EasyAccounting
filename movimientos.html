@@ -2,6 +2,11 @@
 <html lang="es">
 
 <head>
+    <script>
+    if (sessionStorage.getItem("sesionEasyAccounting") !== "activa") {
+        window.location.replace("index.html");
+    }
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -21,11 +26,11 @@
             </div>
 
             <div class="usuario">
-                <div class="avatar">JD</div>
+                <div class="avatar" id="avatarUsuario">--</div>
 
                 <div>
-                    <strong>Juan Díaz</strong>
-                    <span>Administrador</span>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">---</span>
                 </div>
             </div>
 
@@ -51,7 +56,7 @@
                     Reportes
                 </a>
 
-                <a href="index.html">
+                <a href="index.html" onclick="sessionStorage.removeItem('sesionEasyAccounting'); sessionStorage.removeItem('usuarioEasyAccounting');">
                     <span>↪</span>
                     Cerrar sesión
                 </a>
@@ -101,12 +106,7 @@
                         <div class="campo-formulario">
                             <label for="concepto">Concepto</label>
 
-                            <input
-                                type="text"
-                                id="concepto"
-                                placeholder="Ejemplo: pago de servicios"
-                                required
-                            >
+                            <input type="text" id="concepto" placeholder="Ejemplo: pago de servicios" required>
                         </div>
 
                         <div class="campo-formulario">
@@ -126,33 +126,19 @@
                         <div class="campo-formulario">
                             <label for="valor">Valor</label>
 
-                            <input
-                                type="number"
-                                id="valor"
-                                min="1"
-                                placeholder="0"
-                                required
-                            >
+                            <input type="number" id="valor" min="1" placeholder="0" required>
                         </div>
 
                         <div class="campo-formulario">
                             <label for="fecha">Fecha</label>
 
-                            <input
-                                type="date"
-                                id="fecha"
-                                required
-                            >
+                            <input type="date" id="fecha" required>
                         </div>
 
                         <div class="campo-formulario">
                             <label for="descripcion">Descripción</label>
 
-                            <textarea
-                                id="descripcion"
-                                rows="4"
-                                placeholder="Escribe una breve descripción"
-                            ></textarea>
+                            <textarea id="descripcion" rows="4" placeholder="Escribe una breve descripción"></textarea>
                         </div>
 
                         <button type="submit" class="boton-guardar">
@@ -179,7 +165,7 @@
 
                     <div class="resumen-financiero gasto-resumen">
                         <span>Total de gastos</span>
-                        <strong id="total-gastos">$12.800.000</strong>	
+                        <strong id="total-gastos">$12.800.000</strong>
                     </div>
 
                     <div class="resumen-financiero balance-resumen">
@@ -208,12 +194,7 @@
                         <span>Últimos registros contables</span>
                     </div>
 
-                    <input
-                       id="buscarMovimiento"
-                        class="buscador-tabla"
-                        type="search"
-                        placeholder="Buscar movimiento"
-                    >
+                    <input id="buscarMovimiento" class="buscador-tabla" type="search" placeholder="Buscar movimiento">
                 </div>
 
                 <div class="tabla-responsive">
@@ -263,9 +244,9 @@
                         </tbody>
 
                     </table>
- <p id="sinResultados" style="display: none; text-align: center; padding: 15px;">
-    No se encontraron movimientos.
-</p>
+                    <p id="sinResultados" style="display: none; text-align: center; padding: 15px;">
+                        No se encontraron movimientos.
+                    </p>
                 </div>
 
             </section>
@@ -274,7 +255,7 @@
 
     </div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
