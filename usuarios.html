@@ -21,11 +21,11 @@
             </div>
 
             <div class="usuario">
-                <div class="avatar">JD</div>
+                <div class="avatar" id="avatarUsuario">--</div>
 
                 <div>
-                    <strong>Juan Díaz</strong>
-                    <span>Administrador</span>
+                    <strong id="nombreUsuario">Usuario</strong>
+                    <span id="rolUsuario">---</span>
                 </div>
             </div>
 
@@ -65,32 +65,26 @@
             <header class="topbar">
 
                 <div class="topbar-busqueda">
-                    <input
-                        type="search"
-                        placeholder="Buscar usuario"
-                        aria-label="Buscar usuario"
-                    >
+                    <input type="search" placeholder="Buscar usuario" aria-label="Buscar usuario">
                 </div>
 
                 <div class="topbar-acciones">
 
-                    <button
-                        class="notificacion"
-                        type="button"
-                        aria-label="Notificaciones"
-                    >
+                    <button class="notificacion" type="button" aria-label="Notificaciones">
                         🔔
                         <span>3</span>
                     </button>
 
+
                     <div class="perfil-usuario">
-                        <div class="perfil-avatar">JD</div>
+                        <div class="perfil-avatar" id="avatarSuperior">--</div>
 
                         <div>
-                            <strong>Juan Díaz</strong>
-                            <small>Administrador</small>
+                            <strong id="nombreSuperior">Usuario</strong>
+                            <small id="rolSuperior">---</small>
                         </div>
                     </div>
+
 
                 </div>
 
@@ -319,7 +313,7 @@
 
     </div>
 
-<script src="script.js"></script>
+    <script src="script.js"></script>
 
 </body>
 
