@@ -443,7 +443,7 @@ if (formRegistro) {
         }
 
         try {
-            const respuesta = await fetch("/login", {
+            const respuesta = await fetch("/registro", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -478,7 +478,7 @@ if (formLogin) {
         const contrasena = document.getElementById("contrasena").value;
 
         try {
-           const respuesta = await fetch("/registro", {
+           const respuesta = await fetch("/login", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
