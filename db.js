@@ -11,8 +11,9 @@ const conexion = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
-    allowPublicKeyRetrieval:
-        ["localhost", "127.0.0.1"].includes(process.env.DB_HOST)
+   allowPublicKeyRetrieval:
+  ["localhost", "127.0.0.1"].includes(process.env.DB_HOST) ||
+  (process.env.DB_HOST || "").endsWith(".railway.internal")
 });
 
 module.exports = conexion;
